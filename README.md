@@ -1,147 +1,104 @@
-# 🧠 Data Cleaning & Anomaly Detection using Isolation Forest + Autoencoder (PyTorch)
+# 🧹 Data Cleaning & Anomaly Detection System
 
-## 📌 Overview
-
-This project performs advanced data preprocessing using:
-
-- Isolation Forest for outlier detection  
-- KNN Imputer for handling missing values  
-- Autoencoder (PyTorch) for feature reconstruction and noise reduction  
-
-The final cleaned dataset is saved as `cleaned_data.csv`.
-
-This pipeline is useful for real-world Machine Learning preprocessing before model training.
+A Streamlit web app that automatically cleans CSV data, fixes missing values, detects outliers, and visualizes data quality — no code required.
 
 ---
 
-## 🚀 Features
+## 🔴 Problem
 
-✔ Detects outliers using Isolation Forest  
-✔ Handles missing values using KNN Imputation  
-✔ Applies Deep Learning (Autoencoder) for reconstruction  
-✔ Saves a fully cleaned dataset  
-
----
-
-## 🛠 Technologies Used
-
-- Python  
-- Pandas  
-- NumPy  
-- Scikit-learn  
-- PyTorch  
+Real-world CSV data is often dirty:
+- Missing values in numeric columns (NaN / blanks)
+- Outliers that distort analysis and model training
+- No quick way to visualize data quality issues
+- Manual cleaning is slow and error-prone
 
 ---
 
-## 📂 How It Works
+## 🔵 Solution
 
-### 1️⃣ Load Dataset
-User provides the CSV file path:
-```python
-File_path = input("Enter File Path:")
-df = pd.read_csv(File_path)
-```
+The app automates the full data-cleaning pipeline in one file upload:
 
----
-
-### 2️⃣ Outlier Detection
-Isolation Forest detects anomalies:
-- `-1` → Outlier  
-- `1` → Normal data  
-
-```python
-iso = IsolationForest(contamination=0.05, random_state=42)
-```
+1. Loads any CSV (auto-detects utf-8, latin1, cp1252 encodings)
+2. Detects & fills missing values using **KNN Imputation** (n_neighbors=3)
+3. Detects outliers using **Isolation Forest** (contamination=0.05)
+4. Visualizes results with 4 interactive chart types
+5. Exports the cleaned CSV with one click
 
 ---
 
-### 3️⃣ Missing Value Imputation
-KNN Imputer fills missing numeric values:
+## 🟢 Output
 
-```python
-imputer = KNNImputer(n_neighbors=3)
-```
+After uploading a CSV, the app displays:
 
----
+| Total Rows | Total Columns | Missing Values Fixed | Outliers Detected |
+|------------|---------------|----------------------|-------------------|
+| ✅ auto    | ✅ auto       | ✅ auto              | ✅ auto           |
 
-### 4️⃣ Autoencoder (Deep Learning)
+**Charts generated:**
+- 📊 **Bar Chart** — missing values per column (before cleaning)
+- 📦 **Boxplot** — outlier spread across numeric features
+- 📈 **Histogram** — distribution of any selected column
+- 🌡️ **Heatmap** — feature correlation matrix
 
-A simple feedforward Autoencoder is built using PyTorch:
-
-**Encoder:**
-- Input → 16 neurons → 8 neurons  
-
-**Decoder:**
-- 8 neurons → 16 neurons → Output  
-
-Loss Function:
-- Mean Squared Error (MSE)
-
-Optimizer:
-- Adam (learning rate = 0.01)
-
-Training:
-- 50 epochs  
-- Batch size = 16  
+**Tables:**
+- 🚨 Outlier rows flagged by Isolation Forest
+- 📦 Cleaned data preview + ⬇ download as CSV
 
 ---
 
-### 5️⃣ Save Cleaned Data
+## 🟣 Skills / Tools / Libraries
 
-The reconstructed dataset replaces numeric columns and saves:
-
-```python
-df.to_csv("cleaned_data.csv", index=False)
-```
-
----
-
-## 📊 Output
-
-- Console displays detected outliers  
-- Training loss every 10 epochs  
-- Cleaned dataset saved as:
-
-```
-cleaned_data.csv
-```
+| Category      | Library / Tool         | Purpose                            |
+|---------------|------------------------|------------------------------------|
+| Language      | Python 3.x             | Core language                      |
+| Framework     | `streamlit`            | Web UI, file upload, metrics       |
+| Data          | `pandas`               | DataFrame ops, CSV loading         |
+| Data          | `numpy`                | Numeric type detection             |
+| ML / Stats    | `scikit-learn`         | KNNImputer + IsolationForest       |
+| Visualization | `matplotlib`           | Bar chart, histogram               |
+| Visualization | `seaborn`              | Boxplot, correlation heatmap       |
+| Encoding      | utf-8 / latin1 / cp1252| Auto-detected on CSV load          |
 
 ---
 
-## 📦 Installation
-
-Install required libraries:
+## 🚀 How to Run
 
 ```bash
-pip install pandas numpy scikit-learn torch
+pip install streamlit pandas numpy matplotlib seaborn scikit-learn
+streamlit run app.py
+```
+
+Then open your browser at `http://localhost:8501` and upload any `.csv` file.
+
+---
+
+## 📁 Project Structure
+
+```
+📦 project/
+ ┣ 📄 app.py        ← main Streamlit app
+ ┗ 📄 README.md     ← this file
 ```
 
 ---
 
-## ▶️ How to Run
+## ⚙️ How It Works
 
-```bash
-python main.py
 ```
-
-Then enter your CSV file path when prompted.
-
----
-
-## 🎯 Use Cases
-
-- Data preprocessing before ML models  
-- Noise reduction  
-- Feature compression  
-- Anomaly detection  
-- Real-world dataset cleaning  
-
----
-
-## 👨‍💻 Author
-
-Built as part of an advanced Machine Learning + Deep Learning practice project.
-
----
-
-If you found this useful, feel free to ⭐ the repository.
+Upload CSV
+    │
+    ▼
+Auto-detect encoding (utf-8 → latin1 → cp1252)
+    │
+    ▼
+Separate numeric columns
+    │
+    ├──► KNN Imputer → fill missing values
+    │
+    ├──► Isolation Forest → flag outliers
+    │
+    └──► Generate charts (bar, boxplot, histogram, heatmap)
+    │
+    ▼
+Download cleaned CSV
+```
